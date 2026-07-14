@@ -23,7 +23,7 @@ public class GoatAdapter extends AnimalsAdapter<Goat> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Screaming: " + ChatColor.WHITE + json.get("screaming").getAsBoolean());
+        lore.add(ChatColor.GRAY + "尖叫: " + ChatColor.WHITE + (json.get("screaming").getAsBoolean() ? "是" : "否"));
 
         return lore;
     }

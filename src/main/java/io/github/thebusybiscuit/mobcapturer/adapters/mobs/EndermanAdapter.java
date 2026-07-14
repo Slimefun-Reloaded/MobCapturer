@@ -21,7 +21,7 @@ public class EndermanAdapter implements MobAdapter<Enderman> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = MobAdapter.super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Carrying block: " + ChatColor.WHITE + json.has("carriedBlock"));
+        lore.add(ChatColor.GRAY + "携带方块: " + ChatColor.WHITE + (json.has("carriedBlock") ? "是" : "否"));
 
         return lore;
     }

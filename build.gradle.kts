@@ -1,8 +1,8 @@
 plugins {
     id("java")
     id("maven-publish")
-    id("io.freefair.lombok") version "8.7.1"
-    id("com.gradleup.shadow") version "8.3.0"
+    id("io.freefair.lombok") version "9.5.0"
+    id("com.gradleup.shadow") version "9.5.1"
     id("net.minecrell.plugin-yml.bukkit") version "0.6.0"
 }
 
@@ -15,19 +15,21 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT")
+    compileOnly("dev.folia:folia-api:26.1.2.build.8-stable")
     compileOnly("com.github.Slimefun:Slimefun4:RC-37")
     implementation("org.bstats:bstats-bukkit:3.0.3")
     implementation("com.google.code.findbugs:jsr305:3.0.2")
-    implementation("net.guizhanss:guizhanlib-all:2.2.0-SNAPSHOT")
+    implementation("net.guizhanss:guizhanlib-all:2.5.0")
 }
 
 group = "io.github.thebusybiscuit"
 version = "UNOFFICIAL"
-description = "MobCapturer"
+description = "生物捕获器"
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 publishing {
@@ -38,6 +40,7 @@ publishing {
 
 tasks.compileJava {
     options.encoding = "UTF-8"
+    options.release = 25
 }
 
 tasks.javadoc {
@@ -58,9 +61,10 @@ tasks.shadowJar {
 
 bukkit {
     main = "io.github.thebusybiscuit.mobcapturer.MobCapturer"
-    apiVersion = "1.18"
+    apiVersion = "1.21"
+    foliaSupported = true
     authors = listOf("TheBusyBiscuit", "ybw0014")
-    description = "A Slimefun Addon that adds a tool that allows you to capture mobs"
+    description = "一个添加生物捕获工具的 Slimefun 附属插件"
     website = "https://github.com/Slimefun-Addon-Community/MobCapturer"
     depend = listOf("Slimefun")
 }

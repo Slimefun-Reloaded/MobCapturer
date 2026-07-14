@@ -19,7 +19,7 @@ public class VexAdapter implements MobAdapter<Vex> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = MobAdapter.super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Charging: " + ChatColor.WHITE + json.get("charging").getAsBoolean());
+        lore.add(ChatColor.GRAY + "冲锋: " + ChatColor.WHITE + (json.get("charging").getAsBoolean() ? "是" : "否"));
 
         return lore;
     }

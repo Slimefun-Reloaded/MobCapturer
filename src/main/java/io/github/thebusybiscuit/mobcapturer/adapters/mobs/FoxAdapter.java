@@ -33,13 +33,13 @@ public class FoxAdapter extends AnimalsAdapter<Fox> implements InventoryAdapter<
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Variant: " + ChatColor.WHITE + ChatUtils.humanize(json.get("foxType").getAsString()));
+        lore.add(ChatColor.GRAY + "变种: " + ChatColor.WHITE + ChatUtils.humanize(json.get("foxType").getAsString()));
         if (json.get("crouching").getAsBoolean()) {
-            lore.add(ChatColor.GRAY + "Crouching: " + ChatColor.WHITE + json.get("crouching").getAsBoolean());
+            lore.add(ChatColor.GRAY + "潜行: " + ChatColor.WHITE + "是");
         } else if (json.get("sitting").getAsBoolean()) {
-            lore.add(ChatColor.GRAY + "Sitting: " + ChatColor.WHITE + json.get("sitting").getAsBoolean());
+            lore.add(ChatColor.GRAY + "坐下: " + ChatColor.WHITE + "是");
         } else if (json.get("sleeping").getAsBoolean()) {
-            lore.add(ChatColor.GRAY + "Sleeping: " + ChatColor.WHITE + json.get("sleeping").getAsBoolean());
+            lore.add(ChatColor.GRAY + "睡觉: " + ChatColor.WHITE + "是");
         }
 
 
@@ -47,9 +47,9 @@ public class FoxAdapter extends AnimalsAdapter<Fox> implements InventoryAdapter<
         JsonElement secondElement = json.get("secondTrustedPlayerName");
         if (!firstElement.isJsonNull()) {
             if (secondElement.isJsonNull()) {
-                lore.add(ChatColor.GRAY + "Trusted Player: " + ChatColor.WHITE + firstElement.getAsString());
+                lore.add(ChatColor.GRAY + "信任玩家: " + ChatColor.WHITE + firstElement.getAsString());
             } else {
-                lore.add(ChatColor.GRAY + "Trusted Players: " + ChatColor.WHITE + firstElement.getAsString() + ", " + secondElement.getAsString());
+                lore.add(ChatColor.GRAY + "信任玩家: " + ChatColor.WHITE + firstElement.getAsString() + ", " + secondElement.getAsString());
             }
         }
 

@@ -19,7 +19,7 @@ public class CreeperAdapter implements MobAdapter<Creeper> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = MobAdapter.super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Powered: " + ChatColor.WHITE + json.get("powered").getAsBoolean());
+        lore.add(ChatColor.GRAY + "充能: " + ChatColor.WHITE + (json.get("powered").getAsBoolean() ? "是" : "否"));
 
         return lore;
     }

@@ -21,8 +21,8 @@ public class ZombifiedPiglinAdapter extends AbstractHumanoidAdapter<PigZombie> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Anger: " + ChatColor.WHITE + json.get("anger").getAsString());
-        lore.add(ChatColor.GRAY + "Baby: " + ChatColor.WHITE + json.get("baby").getAsBoolean());
+        lore.add(ChatColor.GRAY + "愤怒值: " + ChatColor.WHITE + json.get("anger").getAsString());
+        lore.add(ChatColor.GRAY + "幼体: " + ChatColor.WHITE + (json.get("baby").getAsBoolean() ? "是" : "否"));
 
         return lore;
     }

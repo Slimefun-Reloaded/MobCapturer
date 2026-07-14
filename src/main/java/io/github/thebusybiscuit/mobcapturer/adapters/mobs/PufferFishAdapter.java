@@ -19,7 +19,7 @@ public class PufferFishAdapter implements MobAdapter<PufferFish> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = MobAdapter.super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Puffiness: " + ChatColor.WHITE + json.get("puffState").getAsInt());
+        lore.add(ChatColor.GRAY + "膨胀程度: " + ChatColor.WHITE + json.get("puffState").getAsInt());
 
         return lore;
     }

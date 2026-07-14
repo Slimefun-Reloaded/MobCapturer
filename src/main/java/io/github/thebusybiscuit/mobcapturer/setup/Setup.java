@@ -100,10 +100,10 @@ import io.github.thebusybiscuit.mobcapturer.adapters.mobs.ZombifiedPiglinAdapter
 import io.github.thebusybiscuit.mobcapturer.items.MobCannon;
 import io.github.thebusybiscuit.mobcapturer.items.MobEgg;
 import io.github.thebusybiscuit.mobcapturer.items.MobPellet;
+import io.github.thebusybiscuit.mobcapturer.utils.TranslationUtils;
 import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun4.implementation.SlimefunItems;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.items.CustomItemStack;
-import io.github.thebusybiscuit.slimefun4.utils.ChatUtils;
 import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 
 import net.guizhanss.guizhanlib.minecraft.utils.MinecraftVersionUtil;
@@ -366,7 +366,7 @@ public final class Setup {
 
     @ParametersAreNonnullByDefault
     private static <T extends LivingEntity> void registerMob(EntityType type, MobAdapter<T> adapter, String eggTexture) {
-        String name = ChatUtils.humanize(type.name());
+        String name = TranslationUtils.getEntityName(type);
 
         // @formatter:off
         MobEgg<T> egg = new MobEgg<>(

@@ -27,7 +27,7 @@ class AbstractHorseAdapter<T extends AbstractHorse> extends AbstractTameableAdap
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Jump Strength: " + ChatColor.WHITE + NumberUtils.roundDecimalNumber(json.get("jumpStrength").getAsDouble()));
+        lore.add(ChatColor.GRAY + "跳跃力度: " + ChatColor.WHITE + NumberUtils.roundDecimalNumber(json.get("jumpStrength").getAsDouble()));
 
         return lore;
     }

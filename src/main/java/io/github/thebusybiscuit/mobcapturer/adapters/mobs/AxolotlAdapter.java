@@ -24,7 +24,7 @@ public class AxolotlAdapter extends AnimalsAdapter<Axolotl> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Variant: " + ChatColor.WHITE + ChatUtils.humanize(json.get("variant").getAsString()));
+        lore.add(ChatColor.GRAY + "变种: " + ChatColor.WHITE + ChatUtils.humanize(json.get("variant").getAsString()));
 
         return lore;
     }

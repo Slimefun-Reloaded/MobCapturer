@@ -45,10 +45,10 @@ public class WolfAdapter extends AbstractTameableAdapter<Wolf> implements Invent
         List<String> lore = super.getLore(json);
 
         if (!json.get("ownerUUID").isJsonNull()) {
-            lore.add(ChatColor.GRAY + "Collar Color: " + ChatColor.WHITE + ChatUtils.humanize(json.get("collarColor").getAsString()));
-            lore.add(ChatColor.GRAY + "Sitting: " + ChatColor.WHITE + json.get("sitting").getAsBoolean());
+            lore.add(ChatColor.GRAY + "项圈颜色: " + ChatColor.WHITE + ChatUtils.humanize(json.get("collarColor").getAsString()));
+            lore.add(ChatColor.GRAY + "坐下: " + ChatColor.WHITE + (json.get("sitting").getAsBoolean() ? "是" : "否"));
         } else {
-            lore.add(ChatColor.GRAY + "Angry: " + ChatColor.WHITE + json.get("angry").getAsBoolean());
+            lore.add(ChatColor.GRAY + "愤怒: " + ChatColor.WHITE + (json.get("angry").getAsBoolean() ? "是" : "否"));
         }
 
         return lore;

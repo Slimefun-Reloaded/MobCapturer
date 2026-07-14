@@ -21,6 +21,7 @@ import io.github.thebusybiscuit.mobcapturer.MobCapturer;
 import io.github.thebusybiscuit.mobcapturer.events.MobCaptureEvent;
 import io.github.thebusybiscuit.mobcapturer.items.MobEgg;
 import io.github.thebusybiscuit.mobcapturer.setup.Keys;
+import io.github.thebusybiscuit.mobcapturer.utils.FoliaUtils;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.config.Config;
 
 /**
@@ -46,15 +47,25 @@ public class PelletListener implements Listener {
             && e.getHitEntity() instanceof LivingEntity entity
             && pellet.hasMetadata(Keys.MOB_CAPTURING_PELLET)
             && pellet.getShooter() instanceof Player player
-            && canCapture(player, entity)
         ) {
-            Optional<ItemStack> optional = capture(entity);
+            FoliaUtils.runAtEntity(entity, () -> tryCapture(pellet, player, entity));
+        }
+    }
 
-            if (optional.isPresent()) {
-                pellet.removeMetadata(Keys.MOB_CAPTURING_PELLET, plugin);
-                entity.remove();
-                dropEgg(player, optional.get(), entity.getLocation());
-            }
+    @ParametersAreNonnullByDefault
+    private void tryCapture(Snowball pellet, Player player, LivingEntity entity) {
+        if (!entity.isValid() || !canCapture(player, entity)) {
+            return;
+        }
+
+        Optional<ItemStack> optional = capture(entity);
+
+        if (optional.isPresent()) {
+            Location location = entity.getLocation();
+
+            pellet.removeMetadata(Keys.MOB_CAPTURING_PELLET, plugin);
+            entity.remove();
+            dropEgg(player, optional.get(), location);
         }
     }
 
@@ -110,15 +121,18 @@ public class PelletListener implements Listener {
     @ParametersAreNonnullByDefault
     protected void dropEgg(Player p, ItemStack item, Location loc) {
         Config config = MobCapturer.getRegistry().getConfig();
+
         if (config.getBoolean("options.mob-eggs-to-inventory")) {
-            Map<Integer, ItemStack> remainingItems = p.getInventory().addItem(item);
-            if (!remainingItems.isEmpty()) {
-                for (ItemStack remainingItem : remainingItems.values()) {
-                    p.getWorld().dropItemNaturally(p.getLocation(), remainingItem);
+            FoliaUtils.runAtEntity(p, () -> {
+                Map<Integer, ItemStack> remainingItems = p.getInventory().addItem(item);
+                if (!remainingItems.isEmpty()) {
+                    for (ItemStack remainingItem : remainingItems.values()) {
+                        p.getWorld().dropItemNaturally(p.getLocation(), remainingItem);
+                    }
                 }
-            }
+            });
         } else {
-            loc.getWorld().dropItemNaturally(loc, item);
+            FoliaUtils.runAtLocation(loc, () -> loc.getWorld().dropItemNaturally(loc, item));
         }
     }
 }

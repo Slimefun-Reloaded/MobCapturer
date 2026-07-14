@@ -26,6 +26,7 @@ import org.bukkit.persistence.PersistentDataType;
 import io.github.thebusybiscuit.mobcapturer.adapters.InventoryAdapter;
 import io.github.thebusybiscuit.mobcapturer.adapters.MobAdapter;
 import io.github.thebusybiscuit.mobcapturer.setup.Keys;
+import io.github.thebusybiscuit.mobcapturer.utils.FoliaUtils;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
@@ -93,40 +94,48 @@ public class MobEgg<T extends LivingEntity> extends SimpleSlimefunItem<ItemUseHa
                 Block b = block.get();
                 Location location = b.getRelative(e.getClickedFace()).getLocation();
                 Location blockCenter = location.clone().add(0.5, 0, 0.5);
+                Player player = e.getPlayer();
+                ItemStack item = e.getItem();
 
-                if (canPlaceMob(e.getPlayer(), location)) {
-                    T entity = b.getWorld().spawn(blockCenter, adapter.getEntityClass());
-
-                    PersistentDataContainer container = e.getItem().getItemMeta().getPersistentDataContainer();
-                    JsonObject json = container.get(Keys.DATA, adapter);
-                    ItemUtils.consumeItem(e.getItem(), false);
-
-                    if (json != null) {
-                        adapter.apply(entity, json);
-
-                        if (adapter instanceof InventoryAdapter) {
-                            Map<String, ItemStack> inventory = new HashMap<>();
-
-                            try (Reader reader = new StringReader(container.get(Keys.INVENTORY, PersistentDataType.STRING))) {
-                                FileConfiguration yaml = YamlConfiguration.loadConfiguration(reader);
-
-                                for (String key : yaml.getKeys(true)) {
-                                    Object obj = yaml.get(key);
-
-                                    if (obj instanceof ItemStack item) {
-                                        inventory.put(key, item);
-                                    }
-                                }
-                            } catch (IOException x) {
-                                x.printStackTrace();
-                            }
-
-                            ((InventoryAdapter<T>) adapter).applyInventory(entity, inventory);
-                        }
-                    }
-                }
+                FoliaUtils.runAtLocation(blockCenter, () -> spawnMob(player, item, b, location, blockCenter));
             }
         };
+    }
+
+    @SuppressWarnings("unchecked")
+    @ParametersAreNonnullByDefault
+    private void spawnMob(Player player, ItemStack item, Block block, Location location, Location blockCenter) {
+        if (canPlaceMob(player, location)) {
+            T entity = block.getWorld().spawn(blockCenter, adapter.getEntityClass());
+
+            PersistentDataContainer container = item.getItemMeta().getPersistentDataContainer();
+            JsonObject json = container.get(Keys.DATA, adapter);
+            ItemUtils.consumeItem(item, false);
+
+            if (json != null) {
+                adapter.apply(entity, json);
+
+                if (adapter instanceof InventoryAdapter) {
+                    Map<String, ItemStack> inventory = new HashMap<>();
+
+                    try (Reader reader = new StringReader(container.get(Keys.INVENTORY, PersistentDataType.STRING))) {
+                        FileConfiguration yaml = YamlConfiguration.loadConfiguration(reader);
+
+                        for (String key : yaml.getKeys(true)) {
+                            Object obj = yaml.get(key);
+
+                            if (obj instanceof ItemStack inventoryItem) {
+                                inventory.put(key, inventoryItem);
+                            }
+                        }
+                    } catch (IOException x) {
+                        x.printStackTrace();
+                    }
+
+                    ((InventoryAdapter<T>) adapter).applyInventory(entity, inventory);
+                }
+            }
+        }
     }
 
     @ParametersAreNonnullByDefault

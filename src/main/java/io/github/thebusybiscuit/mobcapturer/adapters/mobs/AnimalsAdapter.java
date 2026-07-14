@@ -25,7 +25,7 @@ public class AnimalsAdapter<T extends Animals> implements MobAdapter<T> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = MobAdapter.super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Baby: " + ChatColor.WHITE + json.get("baby").getAsBoolean());
+        lore.add(ChatColor.GRAY + "幼体: " + ChatColor.WHITE + (json.get("baby").getAsBoolean() ? "是" : "否"));
 
         return lore;
     }

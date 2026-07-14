@@ -27,7 +27,7 @@ public class ZombieVillagerAdapter extends ZombieAdapter<ZombieVillager> {
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Profession: " + ChatColor.WHITE + ChatUtils.humanize(json.get("profession").getAsString()));
+        lore.add(ChatColor.GRAY + "职业: " + ChatColor.WHITE + ChatUtils.humanize(json.get("profession").getAsString()));
 
         return lore;
     }

@@ -24,7 +24,7 @@ public class ChestedHorseAdapter<T extends ChestedHorse> extends AbstractHorseAd
     public List<String> getLore(@Nonnull JsonObject json) {
         List<String> lore = super.getLore(json);
 
-        lore.add(ChatColor.GRAY + "Chest: " + ChatColor.WHITE + json.get("chest").getAsBoolean());
+        lore.add(ChatColor.GRAY + "携带箱子: " + ChatColor.WHITE + (json.get("chest").getAsBoolean() ? "是" : "否"));
 
         return lore;
     }

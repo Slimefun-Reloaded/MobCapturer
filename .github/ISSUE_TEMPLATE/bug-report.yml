@@ -1,5 +1,5 @@
-name: Bug Report
-description: Report bugs or problems about MobCapturer
+name: 错误报告
+description: 报告 MobCapturer 的错误或问题
 labels: ["bug"]
 assignees:
   - ybw0014
@@ -7,42 +7,42 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## Welcome to MobCapturer Bug Tracker
-        Please take a look at [How to report bugs](https://github.com/Slimefun/Slimefun4/wiki/How-to-report-bugs) and [existing Issues](https://github.com/Slimefun-Addon-Community/MobCapturer/issues).
+        ## 欢迎使用 MobCapturer 错误追踪器
+        请先阅读 [如何报告错误](https://github.com/Slimefun/Slimefun4/wiki/How-to-report-bugs)，并查看[现有 Issue](https://github.com/Slimefun-Addon-Community/MobCapturer/issues)。
 
-        <strong><i>Fields marked with an asterisk (*) are required.</i></strong>
+        <strong><i>带星号 (*) 的字段为必填项。</i></strong>
 
   - type: checkboxes
     id: checklist
     attributes:
-      label: Checklist
-      description: Please go through this checklist before you create the issue.
+      label: 检查清单
+      description: 创建 Issue 前请先完成此检查清单。
       options:
-        - label: You are using official version downloaded from Blob Builds (https://blob.build)
+        - label: 你正在使用从 Blob Builds (https://blob.build) 下载的官方版本
           required: true
-        - label: You did not modify the jar file
+        - label: 你没有修改 jar 文件
           required: true
-        - label: You searched existing issues, and could not find any existing bug report on this
+        - label: 你已经搜索过现有 Issue，并且没有找到相同问题的错误报告
           required: true
 
   - type: textarea
     id: description
     attributes:
-      label: Description
+      label: 问题描述
       description: |
-        Please provide detailed and clear description of what goes wrong.
-        The more information you can provide, the easier we can handle this problem.
-      placeholder: Only "doesn't work" won't help.
+        请清晰、详细地描述出了什么问题。
+        你提供的信息越多，我们越容易处理这个问题。
+      placeholder: 只写“不能用”帮不上忙。
     validations:
       required: true
 
   - type: textarea
     id: reproduction
     attributes:
-      label: Reproduction Steps
+      label: 复现步骤
       description: |
-        Tell us the exact steps to reproduce this issue, the more detailed the easier we can reproduce it.
-        If you can provide a video reproduction, please paste your video link.
+        请告诉我们复现此问题的准确步骤。越详细，我们越容易复现。
+        如果你可以提供复现视频，请粘贴视频链接。
       placeholder: |
         1. xxx
         2. xxx
@@ -52,21 +52,21 @@ body:
   - type: textarea
     id: expected-behavior
     attributes:
-      label: Expected Behavior
+      label: 预期行为
       description: |
-        What were you expecting to happen?
-        What do you think would have been the correct behaviour?
-        Sometimes, you misunderstand an intended feature.
+        你原本期望发生什么？
+        你认为正确的行为应该是什么？
+        有时这可能只是对预期功能的误解。
     validations:
       required: true
 
   - type: input
     id: server-log
     attributes:
-      label: Server log
+      label: 服务器日志
       description: |
-        Take a look at your server log and upload any full error message from Slimefun to pasting service [https://pastebin.com/](https://pastebin.com/)
-        **DO NOT paste logs here**
+        请查看服务器日志，并将来自 Slimefun 的完整错误信息上传到粘贴服务 [https://pastebin.com/](https://pastebin.com/)
+        **请不要直接在这里粘贴日志**
       placeholder: https://pastebin.com/...
     validations:
       required: false
@@ -74,10 +74,10 @@ body:
   - type: input
     id: error-report
     attributes:
-      label: Error report
+      label: 错误报告文件
       description: |
-        If the error generates a report at `/plugins/Slimefun/error-reports`, please upload to pasting service [https://pastebin.com/](https://pastebin.com/)
-        **DO NOT paste error reports here**
+        如果错误在 `/plugins/Slimefun/error-reports` 中生成了报告文件，请将其上传到粘贴服务 [https://pastebin.com/](https://pastebin.com/)
+        **请不要直接在这里粘贴错误报告**
       placeholder: https://pastebin.com/....
     validations:
       required: false
@@ -85,22 +85,22 @@ body:
   - type: dropdown
     id: server-software
     attributes:
-      label: Server Software
-      description: Please select the software your server is running on
+      label: 服务端软件
+      description: 请选择你的服务器正在运行的软件
       options:
         - Spigot
         - Paper
         - Purpur
         - Airplane
-        - Other (Please specify in description)
+        - 其他（请在问题描述中说明）
     validations:
       required: true
 
   - type: input
     id: minecraft-version
     attributes:
-      label: Minecraft Version
-      description: Please type your Minecraft Version
+      label: Minecraft 版本
+      description: 请输入你的 Minecraft 版本
       placeholder: 1.16.5
     validations:
       required: true
@@ -108,18 +108,18 @@ body:
   - type: textarea
     id: slimefun-version
     attributes:
-      label: Slimefun version
+      label: Slimefun 版本
       description: |
-        "latest" is not a valid version number, we need exact one.
-        We recommend to run `/sf versions` and upload the screenshot, make sure the entire output is included.
+        "latest" 不是有效的版本号，我们需要准确的版本号。
+        建议运行 `/sf versions` 并上传截图，请确保包含完整输出。
     validations:
       required: true
 
   - type: input
     id: version-plugin
     attributes:
-      label: Plugin version
+      label: 插件版本
       description: |
-        Please specify the plugin version (like `DEV - 1 (git XXXXXX)`)
+        请填写插件版本（例如 `DEV - 1 (git XXXXXX)`）
     validations:
       required: true

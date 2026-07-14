@@ -16,5 +16,5 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public final class Researches {
 
-    public static final Research MOB_CAPTURING = new Research(new NamespacedKey(MobCapturer.getInstance(), "mob_capturing"), 32652, "Capturing Mobs", 28);
+    public static final Research MOB_CAPTURING = new Research(new NamespacedKey(MobCapturer.getInstance(), "mob_capturing"), 32652, "捕获生物", 28);
 }

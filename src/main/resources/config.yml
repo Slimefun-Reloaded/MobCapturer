@@ -1,13 +1,13 @@
 options:
-  # Auto update
+  # 自动更新
   auto-update: true
-  # Whether the mob egg is added directly to player inventory.
-  # (It will drop at player's location if it is full)
-  # Disable this to let mob egg drop at the mob's location.
+  # 是否将生物蛋直接放入玩家背包。
+  # 如果玩家背包已满，它会掉落在玩家所在位置。
+  # 关闭此项后，生物蛋会掉落在被捕获生物的位置。
   mob-eggs-to-inventory: false
-  # Disabling this will only allow players to capture mobs without custom names.
+  # 关闭此项后，玩家只能捕获没有自定义名称的生物。
   capture-named-mobs: true
-  # The list of names that should not be captured. Colors are removed.
-  # This only works if `capture-named-mobs` is set to `true`.
+  # 不允许被捕获的生物名称列表。颜色代码会被移除后再比较。
+  # 仅当 `capture-named-mobs` 设置为 `true` 时生效。
   ignored-mobs: []
 

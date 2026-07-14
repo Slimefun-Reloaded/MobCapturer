@@ -65,7 +65,7 @@ public class SnifferAdapter extends AnimalsAdapter<Sniffer> {
     @Nonnull
     private Location deserializeLocation(@Nonnull JsonElement element) {
         if (!(element instanceof JsonObject obj)) {
-            throw new IllegalArgumentException("Not a JSON Object");
+            throw new IllegalArgumentException("不是 JSON 对象");
         }
         final JsonObject json = obj.getAsJsonObject();
         final JsonElement worldObj = json.get("world");
@@ -84,12 +84,12 @@ public class SnifferAdapter extends AnimalsAdapter<Sniffer> {
         ) {
             World world = Bukkit.getWorld(worldName.getAsString());
             if (world == null) {
-                throw new IllegalArgumentException("Unknown world: " + worldName.getAsString());
+                throw new IllegalArgumentException("未知世界: " + worldName.getAsString());
             }
 
             return new Location(world, x.getAsDouble(), y.getAsDouble(), z.getAsDouble(), yaw.getAsFloat(), pitch.getAsFloat());
         } else {
-            throw new IllegalArgumentException("Malformed Location JSON");
+            throw new IllegalArgumentException("位置 JSON 格式错误");
         }
     }
 
